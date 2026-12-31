@@ -1,0 +1,1 @@
+{"lang": "ruby", "package": "u742-capybara-a11y-matchers", "commands": {"install": [["bundle", "install"]], "check": [["ruby", "scripts/check.rb"]]}}
