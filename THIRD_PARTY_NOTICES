@@ -1,0 +1,80 @@
+Third-party notices of u742-capybara-a11y-matchers
+
+This software uses the packages below. Each one keeps its own license.
+
+================================================================================
+addressable 2.10.0 (gem)
+License: Apache-2.0
+Source: https://rubygems.org/gems/addressable/versions/2.10.0
+
+The license text was not found in the installed package.
+
+================================================================================
+capybara 3.40.0 (gem)
+License: MIT
+Source: https://rubygems.org/gems/capybara/versions/3.40.0
+
+The license text was not found in the installed package.
+
+================================================================================
+matrix 0.4.3 (gem)
+License: Ruby AND BSD-2-Clause
+Source: https://rubygems.org/gems/matrix/versions/0.4.3
+
+The license text was not found in the installed package.
+
+================================================================================
+mini_mime 1.1.5 (gem)
+License: MIT
+Source: https://rubygems.org/gems/mini_mime/versions/1.1.5
+
+The license text was not found in the installed package.
+
+================================================================================
+nokogiri 1.20.0 (gem)
+License: MIT
+Source: https://rubygems.org/gems/nokogiri/versions/1.20.0
+
+The license text was not found in the installed package.
+
+================================================================================
+public_suffix 7.1.0 (gem)
+License: MIT
+Source: https://rubygems.org/gems/public_suffix/versions/7.1.0
+
+The license text was not found in the installed package.
+
+================================================================================
+racc 1.8.1 (gem)
+License: Ruby AND BSD-2-Clause
+Source: https://rubygems.org/gems/racc/versions/1.8.1
+
+The license text was not found in the installed package.
+
+================================================================================
+rack 3.2.9 (gem)
+License: MIT
+Source: https://rubygems.org/gems/rack/versions/3.2.9
+
+The license text was not found in the installed package.
+
+================================================================================
+rack-test 2.3.0 (gem)
+License: MIT
+Source: https://rubygems.org/gems/rack-test/versions/2.3.0
+
+The license text was not found in the installed package.
+
+================================================================================
+regexp_parser 2.13.1 (gem)
+License: MIT
+Source: https://rubygems.org/gems/regexp_parser/versions/2.13.1
+
+The license text was not found in the installed package.
+
+================================================================================
+xpath 3.2.0 (gem)
+License: MIT
+Source: https://rubygems.org/gems/xpath/versions/3.2.0
+
+The license text was not found in the installed package.

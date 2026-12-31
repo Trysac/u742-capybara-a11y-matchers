@@ -6,8 +6,10 @@
 |---|---|
 | Ruby 4.0 | The current stable branch (normal maintenance); frozen string literals in every file. |
 | Bundler | The standard dependency manager; `Gemfile.lock` committed, frozen installs, gem built from `library.gemspec`. |
+| Capybara | DOM querying and the `rack_test` driver integration; runtime dependency (`>=3.40,<4`). |
+| rack-test | Development and test driver (`>=2.2,<3`). |
 | RuboCop + rubocop-rspec | Layout (format gate) and every other cop, Security and RSpec included (lint gate). |
-| RSpec + SimpleCov | Specs, seeded property specs and line coverage of `lib/` (read by the gate). |
+| RSpec + SimpleCov | Specs and line coverage of `lib/` (read by the gate). |
 | YARD | The docs gate: every public module, class, constant and method documented (`yard stats --list-undoc`). |
 | Semgrep CE + OSV-Scanner | The factory's own rules; OSV advisories over `Gemfile.lock`. |
 | bundler-audit | The Ruby Advisory Database for every locked gem. |
