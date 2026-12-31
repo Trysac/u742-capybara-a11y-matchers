@@ -26,4 +26,6 @@ Gem::Specification.new do |spec|
 
   spec.files = Dir["lib/**/*.{rb,js}", "CHANGELOG.md", "LICENSE", "README.md"]
   spec.require_paths = ["lib"]
+
+  spec.add_dependency "capybara", ">=3.40", "<4"
 end

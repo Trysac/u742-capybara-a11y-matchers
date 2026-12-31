@@ -1,7 +1,6 @@
 # capybara-a11y-matchers
 
-> Capybara matchers and RSpec checks for accessibility: names, labels, headings, landmarks, focus order and contrast, in pure Ruby Gem `u742-capybara-a11y-matchers`, module `Trysac::CapybaraA11yMatchers`, MIT licensed, Ruby >= 4.0,
-> standard library only.
+> Capybara matchers and RSpec checks for accessibility: names, labels, headings, landmarks, focus order and contrast, in pure Ruby. Gem `u742-capybara-a11y-matchers`, module `Trysac::CapybaraA11yMatchers`, MIT licensed, Ruby >= 4.0, runtime dependency Capybara.
 
 ## Docs
 

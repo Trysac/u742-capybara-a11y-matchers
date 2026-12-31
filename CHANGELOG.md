@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added Capybara accessibility matchers: accessible names, labelled fields, ordered headings, landmarks, valid ARIA, unique IDs, contrast, and positive tabindex checks. Introduced `be_accessible` combined matcher and `CapybaraA11yMatchers.audit` method.
 - Initial project structure from the factory utility template.

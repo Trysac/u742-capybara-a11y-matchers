@@ -1,13 +1,16 @@
 # frozen_string_literal: true
 
-require_relative "capybara_a11y_matchers/version"
-require_relative "capybara_a11y_matchers/blank_input_error"
-require_relative "capybara_a11y_matchers/text"
+require "trysac/capybara_a11y_matchers/version"
+require "trysac/capybara_a11y_matchers/checks"
+require "trysac/capybara_a11y_matchers/audit"
+require "trysac/capybara_a11y_matchers/rspec"
 
-# The namespace of the Trysac factory's Ruby libraries.
+# Namespace for the Trysac libraries.
 module Trysac
-  # Capybara matchers and RSpec checks for accessibility: names, labels, headings, landmarks, focus
-  # order and contrast, in pure Ruby
+  # Capybara matchers and checks for accessibility.
   module CapybaraA11yMatchers
   end
 end
+
+# Public top-level alias for the library namespace.
+CapybaraA11yMatchers = Trysac::CapybaraA11yMatchers

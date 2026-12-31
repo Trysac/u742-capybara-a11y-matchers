@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 require "trysac/capybara_a11y_matchers"
+require "capybara/rspec"
+require "rack/test"
+require_relative "support/rack_app"
 
 RSpec.configure do |config|
   config.expect_with :rspec do |expectations|
@@ -13,4 +16,11 @@ RSpec.configure do |config|
   config.warnings = true
   config.order = :random
   Kernel.srand config.seed
+
+  config.include Capybara::DSL
+  config.include Capybara::RSpecMatchers
+  config.include CapybaraA11yMatchers::RSpec
+
+  Capybara.app = RackApp
+  Capybara.default_driver = :rack_test
 end

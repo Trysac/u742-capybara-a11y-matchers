@@ -3,35 +3,35 @@
 ## Running
 
 ```sh
-bundle exec rspec        # specs, property specs included
-ruby scripts/check.rb    # every gate, as CI and the factory run it
+bundle exec rspec
+ruby scripts/check.rb
 ```
 
 ## Policy
 
-- Line coverage of `lib/` (measured by SimpleCov) must stay at or above 80 %; the gate fails below
-  it, and `# :nocov:` or `# simplecov:disable` comments in `lib/` fail it too.
-- Specs exercise the public API. They assert every observable effect: returned values, raised
-  errors (`raise_error`) and their messages.
-- Property specs state invariants such as idempotence or round trips over inputs generated with a
-  seeded `Random`, so every run checks the same cases.
-- Each bug fix starts with a failing spec that reproduces it.
-- Specs are deterministic: no network, no wall clock, no dependence on order (RSpec runs them in
-  random order).
+- Specs use real Capybara with the `rack_test` driver on a small Rack application with six pages: three correct and three wrong.
+- The suite uses no network and no remote service.
+- Specs assert observable failures, including messages and element CSS paths where the matcher reports them.
+- Specs are deterministic and do not depend on order.
 
 ## Tiers
 
-- Local tier (every gate run, coverage measured here): unit and property specs, plus conformance
-  on small fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Tag the example group or example
-  with `:conformance`; the tests gate excludes the tag (`--tag ~conformance`) unless
-  `scripts/check.rb` runs with `FABRICA_CI=1`, while RuboCop always checks it. The CI
-  `conformance` job sets `FABRICA_CI=1` and runs the full suite. Tools are installed by the
-  optional `ci/conformance-setup.sh` (bash, CI only; verify every download against a pinned
-  SHA-256), and specs call `skip` with a clear message when their tool is missing.
+The suite runs locally with `bundle exec rspec` and in CI through `ruby scripts/check.rb`. It needs no external tool, download, network, or remote service.
 
 ## Layout
 
-Specs live in `spec/`, mirroring `lib/` (`spec/trysac/capybara_a11y_matchers/*_spec.rb`), and start with
-`require "spec_helper"`. Fixtures and golden files go in `spec/fixtures/` (read them with
-`File.join(__dir__, "fixtures", ...)` relative to the spec).
+Specs live in `spec/trysac/capybara_a11y_matchers/`, mirroring `lib/`, and start with `require "spec_helper"`. The `rack_test` application with six pages is defined in the specs.
+
+The existing specs cover:
+
+- `have_accessible_names`: a table of 15 cases for the accessible-name order (`aria-labelledby`, `aria-label`, own label or `alt`, content), plus nested, repeated and quoted-id labels; an empty `<button>` fails with `button has no accessible name (WCAG 4.1.2)` and the element's CSS path.
+- `have_labelled_fields`: eight specs covering `label for`, several labels for one field, an id with quotes, an enclosing `label` at any depth, refusal of an enclosing `label` for another field, `aria-label`, and refusal of `placeholder` alone.
+- `have_ordered_headings`: fails when `h2` is followed by `h4` with `h4 after h2: Prices`; accepts `h4` followed by `h2`.
+- `have_landmarks(:main)`: fails with 0 or 2 visible `main` elements.
+- `have_valid_aria`: fails for `role="buton"`, `aria-foo`, and `aria-labelledby="x"` with no element `x`, each with its message.
+- `have_unique_ids`: reports the repeated id and count, for example `email (2)`.
+- `have_contrast`: `#777777` on `#ffffff` gives `4.48` and fails at `4.5`; `#767676` gives `4.54` and passes; with no inline colours it says `not checked` and does not pass silently.
+- `have_no_positive_tabindex`: fails for `tabindex="3"`; accepts `0` and `-1`.
+- Hidden-element filtering: three specs cover `hidden`, `aria-hidden="true"`, and inline `display: none`.
+- `be_accessible`: joins all rules, reports all failures rather than only the first, accepts `except: [:contrast]`, and raises `ArgumentError` for an unknown rule.
+- Integration: matchers work inside `within('#form')` and on `Capybara.string(html)`; the negated form has its own message. The spec is named `matchers work inside within and on a string`.
